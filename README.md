@@ -27,15 +27,15 @@ Traditional examination monitoring depends heavily on human observation. Monitor
 
 The goal is not to replace invigilators or automatically determine misconduct. It is to build an efficient, explainable and privacy-conscious monitoring assistant.
 
-> **Project status:** Early development — Module 01 theory and environment setup completed, as reported by the developer. Detection and end-to-end functionality are not yet verified.
+> **Project status:** Module 01 core implementation is available. The developer reports successful static-image YOLO detection after tuning. Recorded-video testing, comparative benchmarks and full examination-domain evaluation are pending.
 
 ## ✨ What ExamLens aims to do
 
 | Capability | Description | Status |
 |---|---|---|
-| 🎥 Video ingestion | Process recorded footage and camera streams | Planned |
-| 🖼️ Frame processing | Resize, crop and preprocess video frames | Planned |
-| 👤 Person detection | Locate people using bounding boxes | Planned |
+| 🎥 Video ingestion | Process recorded footage and webcam sources | Implemented; video validation pending |
+| 🖼️ Frame processing | Resize, crop and preprocess video frames | Utilities implemented |
+| 👤 Person detection | Locate people using pretrained YOLO | Static-image test reported |
 | 🔄 Object tracking | Maintain anonymous, session-local track IDs | Planned |
 | 📱 Object detection | Locate potentially relevant objects, such as phones | Planned |
 | 🧠 Activity analysis | Identify candidate events for review | Planned |
@@ -66,9 +66,8 @@ flowchart TD
 ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat-square)
 ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white)
-![Pytest](https://img.shields.io/badge/Pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
 
-**Proposed future stack**
+**Detection and proposed future stack**
 
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
 ![YOLO](https://img.shields.io/badge/YOLO-Object%20Detection-6366F1?style=flat-square)
@@ -81,11 +80,11 @@ flowchart TD
 | Layer | Tools |
 |---|---|
 | Computer vision foundation | Python, OpenCV, NumPy |
-| Experimentation | Jupyter, Matplotlib |
-| Detection and tracking (proposed) | YOLO, PyTorch, ByteTrack |
+| Experimentation | Matplotlib; Jupyter planned |
+| Detection and tracking | YOLO, PyTorch; ByteTrack proposed |
 | Backend (proposed) | FastAPI, database to be selected |
 | Frontend (proposed) | React |
-| Testing and deployment | Pytest; Docker proposed |
+| Testing and deployment | unittest; Docker proposed |
 
 ## 🗺️ Development Roadmap
 
@@ -108,14 +107,17 @@ flowchart TD
 - [x] Study video frames, FPS and timestamps
 - [x] Study preprocessing, ROI, HOG and SVM
 - [x] Environment and directory setup
-- [ ] Complete four practical notebooks
-- [ ] Implement image and video processing utilities
-- [ ] Implement HOG + SVM baseline person detection
-- [ ] Integrate the video processing pipeline
-- [ ] Run unit and integration tests
+- [ ] Complete and commit practical notebooks
+- [x] Implement image and video processing utilities
+- [x] Introduce YOLO as the primary detector after exploring HOG + SVM
+- [x] Integrate the video processing pipeline and static-image experiment
+- [x] Static-image test (developer-reported)
+- [ ] Validate recorded video and run full tests on macOS
 - [ ] Benchmark speed and detection quality
 
 **Deliverable:** A reusable computer vision package and annotated video output.
+
+[Explore Module 01 implementation and test instructions →](M-01/README.md)
 
 <details>
 <summary><b>Module 02 — Object Detection & Tracking</b></summary>
@@ -185,62 +187,52 @@ flowchart TD
 
 ## 📂 Project Structure
 
-Each module owns its implementation, experiments, tests and documentation. Future directories will be added as development progresses.
+Current repository layout:
 
 ```text
 ExamLens-AI/
-├── module_01_computer_vision/
+├── M-01/
 │   ├── __init__.py
 │   ├── image_processing.py
 │   ├── video_processing.py
 │   ├── person_detection.py
 │   ├── main.py
-│   ├── notebooks/
+│   ├── test_image.py
 │   ├── tests/
 │   └── README.md
-├── module_02_detection_tracking/       # planned
-├── module_03_activity_detection/       # planned
-├── module_04_backend_database/         # planned
-├── module_05_dashboard_integration/    # planned
-├── module_06_testing_deployment/       # planned
-├── data/                              # local, ignored
-├── outputs/                           # local, ignored
 ├── requirements.txt
+├── test.py
 ├── .gitignore
 └── README.md
 ```
 
+Future modules will be added as development progresses. Local data, output recordings, and model weights are excluded from Git.
+
 ## ⚡ Getting Started
 
-From the local repository root (macOS/Linux):
-
 ```bash
+git clone https://github.com/FarhaN400/ExamLens-AI.git
+cd ExamLens-AI
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python test.py
 ```
 
-If dependencies have not yet been recorded:
+### Try person detection
 
 ```bash
-pip install opencv-python numpy matplotlib jupyter pytest
-pip freeze > requirements.txt
+python M-01/test_image.py --source data/images/classroom.jpg --model yolo26s.pt --imgsz 1280 --confidence 0.20 --device mps --no-display
 ```
 
-Launch the learning notebooks:
+Use a synthetic or consented image. Set `--device cpu` if MPS is unavailable. First-run weights may download. This configuration is an experimental option, not a validated optimum.
 
 ```bash
-jupyter notebook
+python M-01/main.py --source data/videos/classroom.mp4 --no-display
+python -m unittest discover -s M-01/tests -v
 ```
 
-Once the Module 01 implementation is complete, the intended commands are:
-
-```bash
-python -m module_01_computer_vision.main --source data/videos/exam_sample.mp4
-python -m pytest module_01_computer_vision/tests -v
-```
-
-These commands are planned interfaces, not verified working demonstrations.
+See the [Module 01 guide](M-01/README.md) for webcam usage, flags, limitations and testing details.
 
 ## 📈 Evaluation Strategy
 
