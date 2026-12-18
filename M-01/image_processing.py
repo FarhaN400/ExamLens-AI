@@ -43,3 +43,4 @@ def draw_bounding_box(frame: np.ndarray, bbox: tuple, label: str = "Person",
     cv2.putText(frame, label, (x, max(15, y - 10)),
                 cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
     return frame
+

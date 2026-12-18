@@ -60,3 +60,4 @@ def create_video_writer(output_path, fps, width, height):
         writer.release()
         raise RuntimeError(f"Cannot create video writer: {output_path}")
     return writer
+

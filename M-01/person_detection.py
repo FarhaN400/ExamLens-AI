@@ -28,3 +28,4 @@ class PersonDetector:
                 "class_name": "person",
             })
         return detections
+

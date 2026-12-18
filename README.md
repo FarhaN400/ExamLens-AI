@@ -2,213 +2,37 @@
 
 # 👁️ ExamLens AI
 
-### Intelligent Examination Monitoring System
+**Computer vision for human review of exam-room footage**
 
-**Observe. Analyze. Alert.**
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?logo=opencv&logoColor=white)
+![YOLO](https://img.shields.io/badge/YOLO26-111827)
+![Milestone](https://img.shields.io/badge/Module_01-functional-14804A)
 
-*Transforming ordinary CCTV footage into actionable insights for human invigilators.*
-
-![Status](https://img.shields.io/badge/Status-In%20Development-orange?style=for-the-badge)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
-![Computer Vision](https://img.shields.io/badge/Computer%20Vision-AI-7C3AED?style=for-the-badge)
-
-[Overview](#-overview) • [Architecture](#-system-architecture) • [Roadmap](#-development-roadmap) • [Getting Started](#-getting-started)
+[Quick start](#quick-start) · [Module 01 guide](M-01/README.md) · [Roadmap](#roadmap) · [Evaluation](#evaluation)
 
 </div>
 
----
+ExamLens AI is a computer vision project by [Farhan Akhtar](https://github.com/FarhaN400). Its long-term goal is to help authorized reviewers find moments in exam footage that deserve a closer look.
 
-## 🚀 Overview
+**Today, ExamLens detects people.** Give it a classroom image, recorded video or webcam stream. It draws a box around each detected person, labels the confidence score and reports a count for each frame. The recorded-video pipeline also displays progress and saves an annotated MP4.
 
-Traditional examination monitoring depends heavily on human observation. Monitoring multiple CCTV feeds simultaneously can be difficult, and reviewing hours of recorded footage is time-consuming.
+> A detection count includes anyone in view, including invigilators. It cannot establish attendance, identity or misconduct.
 
-**ExamLens AI** is a computer vision project designed to assist invigilators by processing examination footage, detecting people and objects, analyzing activity patterns and surfacing timestamped events for human review.
+## What we learned from the first video
 
-The goal is not to replace invigilators or automatically determine misconduct. It is to build an efficient, explainable and privacy-conscious monitoring assistant.
+The same classroom scene was processed at two output sizes on an Apple Silicon Mac. Both files reached the same final timestamp, and the developer confirmed that processing stopped automatically.
 
-> **Project status:** Module 01 core implementation is available. The developer reports successful static-image YOLO detection after tuning. Recorded-video testing, comparative benchmarks and full examination-domain evaluation are pending.
+| TV01 output | Dimensions | Frames | Playback rate | Duration |
+|---|---:|---:|---:|---:|
+| Original resolution | 3840 × 2160 | 467 | 24 fps | 19.46 s |
+| Resized | 1920 × 1080 | 467 | 24 fps | 19.46 s |
 
-## ✨ What ExamLens aims to do
+The 1080p labels were easier to read at the same display size. Around 10 seconds, a box appeared around a foreground hand even though the person already had a box. This is a useful test case for duplicate detections. Playback rate alone says nothing about inference speed.
 
-| Capability | Description | Status |
-|---|---|---|
-| 🎥 Video ingestion | Process recorded footage and webcam sources | Implemented; video validation pending |
-| 🖼️ Frame processing | Resize, crop and preprocess video frames | Utilities implemented |
-| 👤 Person detection | Locate people using pretrained YOLO | Static-image test reported |
-| 🔄 Object tracking | Maintain anonymous, session-local track IDs | Planned |
-| 📱 Object detection | Locate potentially relevant objects, such as phones | Planned |
-| 🧠 Activity analysis | Identify candidate events for review | Planned |
-| 🚨 Review alerts | Surface timestamped events with supporting context | Planned |
-| 📊 Dashboard | Review footage, events and system metrics | Planned |
+## Quick start
 
-## 🏗️ System Architecture
-
-```mermaid
-flowchart TD
-    A[Recorded CCTV / Camera] --> B[Video Ingestion]
-    B --> C[Frame Preprocessing]
-    C --> D[Object Detection]
-    D --> E[Anonymous Tracking]
-    E --> F[Temporal Activity Analysis]
-    F --> G[Candidate Review Events]
-    G --> H[Backend API and Database]
-    H --> I[Invigilator Dashboard]
-    I --> J[Human Review]
-```
-
-*Target architecture — components beyond the current setup are planned.*
-
-## 🛠️ Technology Stack
-
-<div align="center">
-
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat-square)
-![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white)
-
-**Detection and proposed future stack**
-
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-![YOLO](https://img.shields.io/badge/YOLO-Object%20Detection-6366F1?style=flat-square)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-
-</div>
-
-| Layer | Tools |
-|---|---|
-| Computer vision foundation | Python, OpenCV, NumPy |
-| Experimentation | Matplotlib; Jupyter planned |
-| Detection and tracking | YOLO, PyTorch; ByteTrack proposed |
-| Backend (proposed) | FastAPI, database to be selected |
-| Frontend (proposed) | React |
-| Testing and deployment | unittest; Docker proposed |
-
-## 🗺️ Development Roadmap
-
-**Target: 6 modules · 42 days** (estimated, subject to evaluation)
-
-| Module | Focus | Duration | Progress |
-|---|---|---:|---|
-| 01 | Computer Vision | 4 days | 🟡 In progress |
-| 02 | Object Detection & Tracking | 10 days | ⚪ Planned |
-| 03 | Suspicious Activity Detection | 10 days | ⚪ Planned |
-| 04 | Backend & Database | 6 days | ⚪ Planned |
-| 05 | Dashboard & Integration | 5 days | ⚪ Planned |
-| 06 | Testing & Deployment | 7 days | ⚪ Planned |
-
-### Module 01 — Computer Vision
-
-> Build the foundation: from raw pixels to processed video.
-
-- [x] Study image representation, pixels, RGB/BGR and NumPy arrays
-- [x] Study video frames, FPS and timestamps
-- [x] Study preprocessing, ROI, HOG and SVM
-- [x] Environment and directory setup
-- [ ] Complete and commit practical notebooks
-- [x] Implement image and video processing utilities
-- [x] Introduce YOLO as the primary detector after exploring HOG + SVM
-- [x] Integrate the video processing pipeline and static-image experiment
-- [x] Static-image test (developer-reported)
-- [ ] Validate recorded video and run full tests on macOS
-- [ ] Benchmark speed and detection quality
-
-**Deliverable:** A reusable computer vision package and annotated video output.
-
-[Explore Module 01 implementation and test instructions →](M-01/README.md)
-
-<details>
-<summary><b>Module 02 — Object Detection & Tracking</b></summary>
-
-- [ ] Study deep learning object detection and bounding boxes
-- [ ] Evaluate a pretrained YOLO detector on consented test footage
-- [ ] Detect people and relevant objects
-- [ ] Integrate anonymous multi-object tracking
-- [ ] Evaluate occlusion, missed detections and tracking consistency
-
-**Deliverable:** Evaluated detection and tracking pipeline.
-
-</details>
-
-<details>
-<summary><b>Module 03 — Suspicious Activity Detection</b></summary>
-
-- [ ] Define observable candidate events and review criteria
-- [ ] Explore pose and temporal features
-- [ ] Build configurable event rules and temporal windows
-- [ ] Reduce duplicate alerts and evaluate false positives
-- [ ] Generate timestamped candidate events for human review
-
-**Deliverable:** An experimental event analysis engine, not an automated cheating verdict.
-
-</details>
-
-<details>
-<summary><b>Module 04 — Backend & Database</b></summary>
-
-- [ ] Design FastAPI endpoints and event schemas
-- [ ] Select database and implement persistence
-- [ ] Manage processing sessions and event metadata
-- [ ] Implement authentication, access controls and retention policies
-- [ ] Test API behavior and error handling
-
-**Deliverable:** Secure backend for processing and reviewing events.
-
-</details>
-
-<details>
-<summary><b>Module 05 — Dashboard & Integration</b></summary>
-
-- [ ] Build a React dashboard
-- [ ] Display video and timestamped events
-- [ ] Add filtering and human review controls
-- [ ] Integrate frontend, backend and computer vision pipeline
-- [ ] Display processing and system health metrics
-
-**Deliverable:** Integrated invigilator review interface.
-
-</details>
-
-<details>
-<summary><b>Module 06 — Testing & Deployment</b></summary>
-
-- [ ] Conduct end-to-end and performance testing
-- [ ] Evaluate varied lighting, camera angles and occlusion
-- [ ] Measure false alerts and missed events
-- [ ] Prepare reproducible deployment configuration
-- [ ] Document limitations, safeguards and results
-- [ ] Record a demonstration using consented footage
-
-**Deliverable:** Evaluated prototype with reproducible setup and documentation.
-
-</details>
-
-## 📂 Project Structure
-
-Current repository layout:
-
-```text
-ExamLens-AI/
-├── M-01/
-│   ├── __init__.py
-│   ├── image_processing.py
-│   ├── video_processing.py
-│   ├── person_detection.py
-│   ├── main.py
-│   ├── test_image.py
-│   ├── tests/
-│   └── README.md
-├── requirements.txt
-├── test.py
-├── .gitignore
-└── README.md
-```
-
-Future modules will be added as development progresses. Local data, output recordings, and model weights are excluded from Git.
-
-## ⚡ Getting Started
+Run these commands in a macOS or Linux terminal. Use a Python environment compatible with PyTorch and Ultralytics.
 
 ```bash
 git clone https://github.com/FarhaN400/ExamLens-AI.git
@@ -216,60 +40,59 @@ cd ExamLens-AI
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python test.py
+mkdir -p data/videos
 ```
 
-### Try person detection
+Place a permitted clip at `data/videos/TV01.mp4` or change the source path. The first run may download the pretrained weights.
 
 ```bash
-python M-01/test_image.py --source data/images/classroom.jpg --model yolo26s.pt --imgsz 1280 --confidence 0.20 --device mps --no-display
+python -u M-01/main.py --source data/videos/TV01.mp4 --output outputs/preview.mp4 --max-frames 30 --no-display
 ```
 
-Use a synthetic or consented image. Set `--device cpu` if MPS is unavailable. First-run weights may download. This configuration is an experimental option, not a validated optimum.
+Open `outputs/preview.mp4` to review the first 30 frames. Choose a fresh output name for each run. Remove `--max-frames 30` to process the entire file.
 
-```bash
-python M-01/main.py --source data/videos/classroom.mp4 --no-display
-python -m unittest discover -s M-01/tests -v
+**Using an M2 Mac?** See the [1080p configuration, webcam controls and troubleshooting guide](M-01/README.md).
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Recorded video or webcam] --> B[OpenCV reads one frame]
+    B --> C[Optional resize]
+    C --> D[YOLO person detection]
+    D --> E[Draw boxes, scores, count and time]
+    E --> F[Write MP4]
+    E --> G[Optional live preview]
 ```
 
-See the [Module 01 guide](M-01/README.md) for webcam usage, flags, limitations and testing details.
-
-## 📈 Evaluation Strategy
-
-| Metric | Purpose |
+| Where to look | What you will find |
 |---|---|
-| Processing FPS | Measure pipeline throughput |
-| Precision / Recall / IoU | Evaluate object detection |
-| ID switches | Evaluate tracking consistency |
-| False alerts per hour | Measure review burden |
-| Event recall | Evaluate missed candidate events |
-| End-to-end latency | Measure responsiveness |
+| [M-01](M-01/) | Detection pipeline, image utilities and examples |
+| [Tests](M-01/tests/) | Checks for image utilities and the detector interface |
+| [Dependencies](requirements.txt) | Python packages for the current module |
+| [Ignore rules](.gitignore) | Local footage, outputs, model weights and environments |
 
-Results will be published after experiments. No accuracy or real-time performance claims are made yet.
+## Roadmap
 
-## 🔐 Responsible AI & Privacy
+| Module | Deliverable | Status |
+|---|---|---|
+| [01 · Computer vision](M-01/README.md) | Image and video input, person detection, annotated output | ✅ Functional |
+| 02 · Object detection and tracking | Maintain session-local track IDs and evaluate phone detection | Next |
+| 03 · Activity analysis | Flag candidate events with timestamps and context | Planned |
+| 04 · Backend and database | Store sessions, events and review decisions | Planned |
+| 05 · Dashboard and integration | Let reviewers inspect clips and record feedback | Planned |
+| 06 · Testing and deployment | Evaluate failure cases, performance and deployment options | Planned |
 
-- Use synthetic or consented recordings during development.
-- Do not commit raw examination footage, credentials or personal data.
-- Use anonymous session-local tracking rather than biometric identification.
-- Treat alerts as review candidates, never proof of cheating.
-- Evaluate false positives across different camera angles, lighting and accessibility needs.
-- Require authorized human review before any consequential decision.
+The current stack uses Python, OpenCV, NumPy and Ultralytics YOLO with PyTorch. ByteTrack, FastAPI, React and Docker are candidates for later modules.
 
-## 👨‍💻 Developer
+## Evaluation
 
-**Farhan Akhtar**
+The first milestone covers a working pipeline. Quantitative validation is still open.
 
-[GitHub](https://github.com/FarhaN400)
+- **Detection** — Label representative frames and measure precision and recall at a stated box overlap threshold. Include occlusion, distant seats and cropped people.
+- **Performance** — Record processing FPS, model, device and resolution for each run.
+- **Future tracking and review** — Measure ID switches, missed events and false alerts per hour.
 
-Built as a hands-on exploration of computer vision, machine learning and end-to-end AI engineering.
+## Privacy and responsible use
 
----
-
-<div align="center">
-
-**ExamLens AI** — Building intelligent tools for responsible examination monitoring.
-
-⭐ Star the repository if you find the project interesting.
-
-</div>
+Use synthetic or authorized recordings. Keep raw footage, annotated videos, credentials and personal data out of Git. Limit access to recordings and delete them when no longer needed. Future alerts must receive human review before any consequential decision.
